@@ -1,0 +1,75 @@
+{
+  "info": {
+    "name": "Student API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" }
+  ],
+  "item": [
+    {
+      "name": "1. GET all students",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "2. GET student by id",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{baseUrl}}/students/1"
+      }
+    },
+    {
+      "name": "3. POST create student",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentCode\": \"ST008\",\n  \"fullName\": \"Test User\",\n  \"gender\": \"Male\",\n  \"email\": \"st008@example.com\",\n  \"phone\": \"012345678\",\n  \"major\": \"IT\",\n  \"yearOfStudy\": 1\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "4. PUT update student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentCode\": \"ST008\",\n  \"fullName\": \"Test User Updated\",\n  \"gender\": \"Male\",\n  \"email\": \"st008@example.com\",\n  \"phone\": \"012345678\",\n  \"major\": \"CS\",\n  \"yearOfStudy\": 2\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/students/8"
+      }
+    },
+    {
+      "name": "5. DELETE student",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{baseUrl}}/students/8"
+      }
+    },
+    {
+      "name": "6. GET all majors",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{baseUrl}}/majors"
+      }
+    }
+  ]
+}
